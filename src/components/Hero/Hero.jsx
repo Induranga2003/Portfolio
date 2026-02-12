@@ -74,10 +74,10 @@ export default function Hero() {
           </div>
 
           <div className="hero-socials">
-            <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/in/induranga-dilshan-97a2b5252/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
               <FaLinkedin />
             </a>
-            <a href="#" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/Induranga2003" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
               <FaGithub />
             </a>
             <a href="mailto:indurangadilshan2003@gmail.com" aria-label="Email">

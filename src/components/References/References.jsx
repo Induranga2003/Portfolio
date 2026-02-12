@@ -3,33 +3,24 @@ import { FaLinkedin, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 import './References.css';
 
 const references = [
+  // {
+  //   name: 'Dr. Kamal Perera',
+  //   title: 'Senior Lecturer – Software Engineering',
+  //   company: 'NSBM Green University',
+  //   relationship: 'Academic Supervisor',
+  //   email: 'kamal.perera@nsbm.ac.lk',
+  //   phone: '+94 11 544 5000',
+  //   linkedin: '#',
+  // },
   {
-    name: 'Dr. Kamal Perera',
-    title: 'Senior Lecturer – Software Engineering',
+    name: 'Mohomed Shafraz (Ph.D.)',
+    title: 'Head-Department of Software Engineering/Senior',
     company: 'NSBM Green University',
-    relationship: 'Academic Supervisor',
-    email: 'kamal.perera@nsbm.ac.lk',
-    phone: '+94 11 544 5000',
-    linkedin: '#',
+    relationship: ' Lecturer',
+    email: 'shafraz@nsbm.ac.lk',
+    linkedin: 'https://www.linkedin.com/in/mohamed-safraz-ph-d-75335633/',
   },
-  {
-    name: 'Ms. Nimesha Fernando',
-    title: 'Lecturer – Web Technologies',
-    company: 'NSBM Green University',
-    relationship: 'Module Lecturer',
-    email: 'nimesha.f@nsbm.ac.lk',
-    phone: '+94 11 544 5000',
-    linkedin: '#',
-  },
-  {
-    name: 'Ruwan Jayasekara',
-    title: 'Managing Director',
-    company: 'RJ Enterprises',
-    relationship: 'Freelance Client',
-    email: 'ruwan@rjenterprises.lk',
-    phone: '+94 77 123 4567',
-    linkedin: '#',
-  },
+ 
 ];
 
 export default function References() {

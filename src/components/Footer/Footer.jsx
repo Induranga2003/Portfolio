@@ -27,8 +27,8 @@ export default function Footer() {
         <div className="footer-social">
           <h4>Connect</h4>
           <div className="footer-socials">
-            <a href="#" aria-label="LinkedIn"><FaLinkedin /></a>
-            <a href="#" aria-label="GitHub"><FaGithub /></a>
+            <a href="https://www.linkedin.com/in/induranga-dilshan-97a2b5252/" aria-label="LinkedIn"><FaLinkedin /></a>
+            <a href="https://github.com/Induranga2003" aria-label="GitHub"><FaGithub /></a>
             <a href="mailto:indurangadilshan2003@gmail.com" aria-label="Email"><FaEnvelope /></a>
           </div>
         </div>
