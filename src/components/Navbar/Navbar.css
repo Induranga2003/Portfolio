@@ -10,8 +10,8 @@
 }
 
 .navbar.scrolled {
-  background: rgba(11, 17, 33, 0.9);
-  box-shadow: 0 1px 0 rgba(148, 163, 184, 0.06);
+  background: rgba(10, 17, 15, 0.82);
+  box-shadow: 0 1px 0 rgba(224, 215, 203, 0.08);
   padding: 14px 0;
   backdrop-filter: blur(24px) saturate(180%);
 }
@@ -23,14 +23,51 @@
 }
 
 .logo {
-  font-family: 'Inter', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   color: var(--white);
-  letter-spacing: -0.03em;
 }
 
-.logo span {
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.logo-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo-copy strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.logo-copy small {
+  color: rgba(248, 244, 237, 0.62);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.logo-mark,
+.nav-links a.active,
+.menu-toggle:hover {
   color: var(--primary-light);
 }
 
@@ -89,7 +126,7 @@
     right: -100%;
     width: 300px;
     height: 100vh;
-    background: rgba(11, 17, 33, 0.98);
+    background: rgba(10, 17, 15, 0.96);
     backdrop-filter: blur(30px);
     flex-direction: column;
     padding: 90px 32px 40px;
@@ -111,5 +148,9 @@
 
   .nav-links a:hover {
     background: rgba(99, 102, 241, 0.08);
+  }
+
+  .logo-copy {
+    display: none;
   }
 }

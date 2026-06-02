@@ -37,8 +37,12 @@ export default function Navbar() {
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-inner">
-        <a href="#" className="logo">
-          I<span>D</span>
+        <a href="#about" className="logo" onClick={() => setMenuOpen(false)}>
+          <span className="logo-mark">ID</span>
+          <span className="logo-copy">
+            <strong>Induranga Dilshan</strong>
+            <small>Software Engineer Portfolio</small>
+          </span>
         </a>
 
         <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
