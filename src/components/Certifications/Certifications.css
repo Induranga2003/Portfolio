@@ -1,0 +1,70 @@
+﻿.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.certification-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.certification-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+}
+
+.certification-card-muted {
+  border-style: dashed;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.certification-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-light);
+  background: rgba(246, 190, 111, 0.1);
+  flex-shrink: 0;
+}
+
+.certification-category {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--accent-light);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.certification-card h3 {
+  color: var(--text);
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.certification-card p {
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .certification-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}

@@ -1,4 +1,4 @@
-.footer {
+﻿.footer {
   background: var(--bg-alt);
   color: var(--text-muted);
   border-top: 1px solid var(--border);
@@ -7,12 +7,12 @@
 .footer-inner {
   display: grid;
   grid-template-columns: 1.2fr 1fr 0.8fr;
-  gap: 48px;
-  padding: 64px 0 48px;
+  gap: 42px;
+  padding: 56px 0 44px;
 }
 
 .footer-logo {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--white);
@@ -25,10 +25,10 @@
 }
 
 .footer-brand p {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--text-dim);
-  line-height: 1.6;
-  max-width: 280px;
+  line-height: 1.7;
+  max-width: 360px;
 }
 
 .footer-links h4,
@@ -37,17 +37,18 @@
   font-weight: 700;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 20px;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
 }
 
 .footer-links-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .footer-links-list a {
+  width: fit-content;
   font-size: 0.88rem;
   color: var(--text-dim);
   transition: var(--transition);
@@ -66,8 +67,8 @@
 .footer-socials a {
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-xs);
-  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,14 +80,13 @@
 .footer-socials a:hover {
   background: var(--primary);
   border-color: var(--primary);
-  color: var(--white);
+  color: var(--bg);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-primary);
 }
 
 .footer-bottom {
   border-top: 1px solid var(--border);
-  padding: 20px 0;
+  padding: 18px 0;
 }
 
 .footer-bottom p {
@@ -98,12 +98,13 @@
 @media (max-width: 768px) {
   .footer-inner {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 34px;
     text-align: center;
-    padding: 48px 0 36px;
+    padding: 46px 0 34px;
   }
 
-  .footer-brand p {
+  .footer-brand p,
+  .footer-links-list a {
     margin: 0 auto;
   }
 

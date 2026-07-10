@@ -1,34 +1,33 @@
-import React, { useState, useEffect } from 'react';
-import { FiArrowDown, FiArrowRight } from 'react-icons/fi';
-import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+﻿import React, { useState, useEffect } from 'react';
+import { FiArrowDown, FiArrowRight, FiDownload, FiMail } from 'react-icons/fi';
+import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import profileImg from '../../assets/profile.jpg';
 import './Hero.css';
 
 const roles = [
-  'Software Engineering Student',
-  'AI/ML Enthusiast',
-  'Full-Stack Builder',
-  'Product-Minded Problem Solver',
+  'Software Engineering Undergraduate',
+  'Full-Stack Developer',
+  'AI/ML Developer',
 ];
 
-const metrics = [
-  { value: '04', label: 'featured projects' },
-  { value: '3rd', label: 'year software engineering student' },
-  { value: 'React + Node', label: 'preferred build stack' },
+const snapshots = [
+  { value: 'Final-year', label: 'Software Engineering undergraduate' },
+  { value: '05', label: 'featured academic and personal projects' },
+  { value: 'AI + Full Stack', label: 'core development focus' },
 ];
 
 const focusPoints = [
   {
-    label: 'Studying',
-    text: 'BSc Software Engineering at University of Plymouth through NSBM Green University.',
+    label: 'Education',
+    text: 'B.Sc. (Hons) in Software Engineering at the University of Plymouth.',
   },
   {
-    label: 'Strength',
-    text: 'Turning ideas into clean, responsive, and easy-to-understand digital experiences.',
+    label: 'Development',
+    text: 'Full-stack, mobile, AI/ML, REST API, database, and cloud-focused application work.',
   },
   {
-    label: 'Goal',
-    text: 'Join an internship team where I can contribute early and grow through real product work.',
+    label: 'Interest',
+    text: 'Solving real-world engineering problems through scalable and maintainable software.',
   },
 ];
 
@@ -46,13 +45,11 @@ export default function Hero() {
         } else {
           setIsDeleting(true);
         }
+      } else if (charIndex > 0) {
+        setCharIndex((value) => value - 1);
       } else {
-        if (charIndex > 0) {
-          setCharIndex((value) => value - 1);
-        } else {
-          setIsDeleting(false);
-          setRoleIndex((value) => (value + 1) % roles.length);
-        }
+        setIsDeleting(false);
+        setRoleIndex((value) => (value + 1) % roles.length);
       }
     }, charIndex === current.length ? 1500 : isDeleting ? 40 : 70);
 
@@ -60,7 +57,7 @@ export default function Hero() {
   }, [charIndex, isDeleting, roleIndex]);
 
   return (
-    <section className="hero" id="about">
+    <section className="hero" id="home">
       <div className="hero-grid-bg" />
 
       <div className="container hero-grid">
@@ -68,52 +65,47 @@ export default function Hero() {
           <div className="hero-topline">
             <div className="hero-status">
               <span className="status-dot" />
-              Open to Internship Opportunities
+              Software Engineering Undergraduate
             </div>
 
             <div className="hero-role-pill">
-              <span className="hero-role-label">Currently</span>
+              <span className="hero-role-label">Also</span>
               <span className="hero-typing">{roles[roleIndex].slice(0, charIndex)}</span>
               <span className="cursor">|</span>
             </div>
           </div>
 
-          <p className="hero-kicker">Software engineer portfolio</p>
+          <p className="hero-kicker">Full-Stack Developer | AI/ML Developer</p>
 
-          <h1 className="hero-name">
-            I build thoughtful digital products that feel clear, fast, and ready for real teams.
-          </h1>
+          <h1 className="hero-name">Induranga Dilshan</h1>
+
+          <p className="hero-title">Software Engineering Undergraduate</p>
 
           <p className="hero-bio">
-            I am Induranga Dilshan, a third-year Software Engineering student who enjoys
-            building polished web experiences with strong structure behind them. I care
-            about clean UI, practical engineering decisions, AI/ML exploration, and
-            contributing to teams that ship work with purpose.
+            Final-year Software Engineering undergraduate with hands-on experience in full-stack
+            development, AI/ML integration, mobile application development, and REST API design.
           </p>
 
-          <div className="hero-cta">
-            <a href="#contact" className="btn btn-primary">
-              Get in Touch <FiArrowRight />
+          <div className="hero-cta" aria-label="Primary actions">
+            <a href="#projects" className="btn btn-primary">
+              View Projects <FiArrowRight />
             </a>
-            <a href="#projects" className="btn btn-outline">
-              View Projects
+            <a href="/Induranga-Dilshan-CV.pdf" className="btn btn-outline" download>
+              Download CV <FiDownload />
             </a>
-          </div>
-
-          <div className="hero-socials">
-            <a href="https://www.linkedin.com/in/induranga-dilshan-97a2b5252/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-              <FaLinkedin />
+            <a href="https://github.com/Induranga2003" className="btn btn-outline" target="_blank" rel="noopener noreferrer">
+              GitHub <FaGithub />
             </a>
-            <a href="https://github.com/Induranga2003" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-              <FaGithub />
+            <a href="https://www.linkedin.com/in/induranga-dilshan-97a2b5252/" className="btn btn-outline" target="_blank" rel="noopener noreferrer">
+              LinkedIn <FaLinkedin />
             </a>
-            <a href="mailto:indurangadilshan2003@gmail.com" aria-label="Email">
-              <FaEnvelope />
+            <a href="#contact" className="btn btn-accent">
+              Contact Me <FiMail />
             </a>
           </div>
 
           <div className="hero-metrics">
-            {metrics.map((metric) => (
+            {snapshots.map((metric) => (
               <div className="hero-metric" key={metric.label}>
                 <strong>{metric.value}</strong>
                 <span>{metric.label}</span>
@@ -130,14 +122,14 @@ export default function Hero() {
               </div>
 
               <div className="hero-badge hero-badge-1">
-                <span className="badge-label">Open to</span>
-                <strong>Internships</strong>
+                <span className="badge-label">Based in</span>
+                <strong>Gampaha, Sri Lanka</strong>
               </div>
             </div>
 
             <div className="hero-credibility-card">
               <p className="hero-card-label">Professional snapshot</p>
-              <h2>Clear communication, clean execution, strong growth mindset.</h2>
+              <h2>Full-stack, AI/ML, mobile, and API-focused software engineering work.</h2>
 
               <div className="hero-focus-list">
                 {focusPoints.map((point) => (
@@ -152,10 +144,11 @@ export default function Hero() {
         </div>
       </div>
 
-      <a href="#skills" className="scroll-indicator" aria-label="Scroll down">
+      <a href="#about" className="scroll-indicator" aria-label="Scroll to about section">
         <FiArrowDown />
         <span>Scroll</span>
       </a>
     </section>
   );
 }
+

@@ -1,43 +1,56 @@
-import React from 'react';
+﻿import React from 'react';
 import {
-  FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJsSquare,
-  FaGitAlt, FaDatabase, FaFigma
-} from 'react-icons/fa';
-import {
-  SiTypescript, SiPython, SiMongodb, SiTailwindcss
-} from 'react-icons/si';
+  FiCode,
+  FiLayout,
+  FiServer,
+  FiDatabase,
+  FiCpu,
+  FiCloud,
+  FiLock,
+  FiPenTool,
+} from 'react-icons/fi';
 import './Skills.css';
 
 const skillCategories = [
   {
-    title: 'Frontend',
-    icon: '&#x1F3A8;',
-    skills: [
-      { name: 'React', icon: <FaReact />, level: 75 },
-      { name: 'JavaScript', icon: <FaJsSquare />, level: 80 },
-      { name: 'TypeScript', icon: <SiTypescript />, level: 60 },
-      { name: 'HTML5', icon: <FaHtml5 />, level: 90 },
-      { name: 'CSS3', icon: <FaCss3Alt />, level: 85 },
-      { name: 'Tailwind', icon: <SiTailwindcss />, level: 70 },
-    ],
+    title: 'Programming Languages',
+    icon: <FiCode />,
+    skills: ['Java', 'Python', 'JavaScript', 'TypeScript', 'C', 'C#', 'PHP', 'Dart'],
   },
   {
-    title: 'Backend & Databases',
-    icon: '&#x2699;',
-    skills: [
-      { name: 'Node.js', icon: <FaNodeJs />, level: 70 },
-      { name: 'Python', icon: <SiPython />, level: 65 },
-      { name: 'MongoDB', icon: <SiMongodb />, level: 60 },
-      { name: 'SQL', icon: <FaDatabase />, level: 70 },
-    ],
+    title: 'Frontend Development',
+    icon: <FiLayout />,
+    skills: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Next.js', 'Vite', 'Three.js', 'Tailwind CSS', 'Flutter', 'React Native', 'Expo'],
   },
   {
-    title: 'Tools & Practices',
-    icon: '&#x1F527;',
-    skills: [
-      { name: 'Git', icon: <FaGitAlt />, level: 75 },
-      { name: 'Figma', icon: <FaFigma />, level: 55 },
-    ],
+    title: 'Backend Development',
+    icon: <FiServer />,
+    skills: ['Node.js', 'Express.js', 'Laravel', 'Spring Boot', 'RESTful APIs', 'API Development', 'Server-Side Development'],
+  },
+  {
+    title: 'Databases',
+    icon: <FiDatabase />,
+    skills: ['MongoDB', 'MySQL', 'PostgreSQL', 'Firebase Firestore', 'Supabase', 'Database Design', 'SQL'],
+  },
+  {
+    title: 'AI and Machine Learning',
+    icon: <FiCpu />,
+    skills: ['Machine Learning', 'Artificial Intelligence', 'scikit-learn', 'OpenAI API', 'Hugging Face', 'AI Model Integration'],
+  },
+  {
+    title: 'Cloud and DevOps',
+    icon: <FiCloud />,
+    skills: ['Docker', 'AWS', 'Git', 'GitHub', 'CI/CD', 'Linux', 'Postman'],
+  },
+  {
+    title: 'Authentication and Security',
+    icon: <FiLock />,
+    skills: ['JWT', 'OAuth', 'Google OAuth', 'Secure API Design'],
+  },
+  {
+    title: 'Design and Development Tools',
+    icon: <FiPenTool />,
+    skills: ['Figma', 'UI/UX Design', 'Responsive Design', 'Google Colab'],
   },
 ];
 
@@ -46,39 +59,29 @@ export default function Skills() {
     <section className="section bg-alt" id="skills">
       <div className="container">
         <div className="section-header">
-          <span className="section-label">What I Work With</span>
-          <h2>Skills & Expertise</h2>
+          <span className="section-label">Technical Skills</span>
+          <h2>Technologies I Work With</h2>
           <div className="divider" />
-          <p>Technologies and tools I've been learning and working with during my degree.</p>
+          <p>Skill categories from my software engineering, full-stack, mobile, AI/ML, and cloud-focused work.</p>
         </div>
 
         <div className="skills-grid">
-          {skillCategories.map((cat) => (
-            <div className="skill-category" key={cat.title}>
+          {skillCategories.map((category) => (
+            <article className="skill-category" key={category.title}>
               <div className="skill-category-header">
-                <h3>{cat.title}</h3>
-                <span className="skill-count">{cat.skills.length} skills</span>
+                <div className="skill-category-title">
+                  <span className="skill-category-icon">{category.icon}</span>
+                  <h3>{category.title}</h3>
+                </div>
+                <span className="skill-count">{category.skills.length}</span>
               </div>
-              <div className="skill-items">
-                {cat.skills.map((skill) => (
-                  <div className="skill-card" key={skill.name}>
-                    <div className="skill-icon">{skill.icon}</div>
-                    <div className="skill-info">
-                      <div className="skill-top">
-                        <span className="skill-name">{skill.name}</span>
-                        <span className="skill-percent">{skill.level}%</span>
-                      </div>
-                      <div className="skill-bar">
-                        <div
-                          className="skill-fill"
-                          style={{ width: `${skill.level}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
+
+              <div className="skill-badges">
+                {category.skills.map((skill) => (
+                  <span className="skill-badge" key={skill}>{skill}</span>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

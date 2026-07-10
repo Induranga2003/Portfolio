@@ -1,79 +1,87 @@
-import React from 'react';
-import { FiBriefcase, FiBookOpen } from 'react-icons/fi';
+﻿import React from 'react';
+import { FiBookOpen, FiCheckCircle, FiUsers } from 'react-icons/fi';
 import './Experience.css';
 
-const experiences = [
+const education = [
   {
-    role: 'BSc (Hons) Software Engineering',
-    company: 'University of Plymouth | NSBM Green University',
-    period: '2023 – Present',
-    type: 'education',
-    description:
-      'Currently in 3rd year, 2nd semester. Studying advanced modules in software architecture, web development, databases, and agile methodologies. Maintaining strong academic performance.',
-    highlights: ['Software Design', 'Web Development', 'Agile', 'Databases'],
+    title: 'B.Sc. (Hons) in Software Engineering',
+    institution: 'University of Plymouth',
+    period: '2023 - Present',
+    details: [
+      'Successfully completed all first-year modules during the 2023/2024 academic year with good grades.',
+      'Successfully completed all second-year modules during the 2024/2025 academic year with good grades.',
+      'Successfully completed the final-year examinations for the 2025/2026 academic year. Results are pending.',
+    ],
   },
   {
-    role: 'Freelance Web Developer',
-    company: 'Self-employed',
-    period: '2024 – Present',
-    type: 'work',
-    description:
-      'Took on small freelance projects building landing pages and simple web applications for local businesses and fellow students, sharpening real-world development skills.',
-    highlights: ['React', 'Responsive Design', 'Client Communication'],
+    title: 'G.C.E. Advanced Level Examination',
+    institution: '2022 (2023)',
+    period: 'Results',
+    results: [
+      'Engineering Technology - B',
+      'Information and Communication Technology - B',
+      'Science for Technology - C',
+    ],
   },
-  {
-    role: 'Group Project Lead',
-    company: 'NSBM Green University',
-    period: '2024 – 2025',
-    type: 'work',
-    description:
-      'Led a 5-member team to develop a Student Management System as part of a module assignment. Managed task allocation, code reviews, and sprint planning using Jira.',
-    highlights: ['Team Leadership', 'Scrum', 'Code Review', 'Jira'],
-  },
-  {
-    role: 'Volunteer – IT Support',
-    company: 'University IT Society',
-    period: '2023 – 2024',
-    type: 'volunteer',
-    description:
-      'Assisted peers and lecturers with technical troubleshooting, organized coding workshops, and participated in inter-university hackathons.',
-    highlights: ['Troubleshooting', 'Workshops', 'Hackathons'],
-  },
+];
+
+const activities = [
+  'Member of the Association of Software Engineering at NSBM',
+  'Actively involved in planning and coordinating university-level events',
+  'Volunteered in university volunteer club activities',
+  'Participated in team-based projects',
+  'Assisted with administrative and coordination activities',
 ];
 
 export default function Experience() {
   return (
-    <section className="section bg-alt" id="experience">
+    <section className="section bg-alt" id="education">
       <div className="container">
         <div className="section-header">
-          <span className="section-label">My Journey</span>
-          <h2>Education & Experience</h2>
+          <span className="section-label">Education</span>
+          <h2>Academic Background & Activities</h2>
           <div className="divider" />
-          <p>My academic journey and experiences that shaped my skills.</p>
+          <p>Formal education, examination results, and university-level involvement from my CV.</p>
         </div>
 
-        <div className="timeline">
-          {experiences.map((exp, i) => (
-            <div className="timeline-item" key={i}>
-              <div className="timeline-marker">
-                {exp.type === 'education' ? <FiBookOpen /> : <FiBriefcase />}
-              </div>
-              <div className="timeline-card">
-                <div className="timeline-card-header">
-                  <span className="timeline-period">{exp.period}</span>
-                  <span className={`timeline-type timeline-type-${exp.type}`}>{exp.type}</span>
+        <div className="education-layout">
+          <div className="education-list">
+            {education.map((item) => (
+              <article className="education-card" key={item.title}>
+                <div className="education-icon"><FiBookOpen /></div>
+                <div className="education-content">
+                  <div className="education-heading">
+                    <span className="education-period">{item.period}</span>
+                    <h3>{item.title}</h3>
+                    <h4>{item.institution}</h4>
+                  </div>
+
+                  <ul className="education-details">
+                    {(item.details || item.results).map((detail) => (
+                      <li key={detail}>
+                        <FiCheckCircle />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3>{exp.role}</h3>
-                <h4>{exp.company}</h4>
-                <p>{exp.description}</p>
-                <div className="timeline-tags">
-                  {exp.highlights.map((h) => (
-                    <span className="tag" key={h}>{h}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            ))}
+          </div>
+
+          <aside className="activities-card" id="activities" aria-labelledby="activities-title">
+            <div className="activities-icon"><FiUsers /></div>
+            <span className="education-period">Extra-Curricular Activities</span>
+            <h3 id="activities-title">Campus & Team Involvement</h3>
+            <ul className="education-details">
+              {activities.map((activity) => (
+                <li key={activity}>
+                  <FiCheckCircle />
+                  <span>{activity}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </div>
     </section>

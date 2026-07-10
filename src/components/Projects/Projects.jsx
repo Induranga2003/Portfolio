@@ -1,55 +1,52 @@
-import React from 'react';
-import { FiExternalLink, FiGithub, FiArrowUpRight } from 'react-icons/fi';
+﻿import React from 'react';
+import { FiGithub, FiArrowUpRight } from 'react-icons/fi';
 import './Projects.css';
 
 const projects = [
   {
-    title: 'Student Management System',
-    category: 'Academic team project',
+    title: 'DNX',
+    subtitle: 'AI-powered Vehicle Fault Detection & Emergency Mechanic Assistant',
     description:
-      'A full-stack web application for managing student records, attendance, and grades through role-based workflows designed for admins and lecturers.',
-    highlight: 'Built to simplify a multi-role academic workflow into one manageable interface.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Express'],
-    liveUrl: null,
-    repoUrl: null,
-    availability: 'Detailed walkthrough and source discussion available during interviews.',
+      'Developed an AI-powered mobile diagnostic system integrating machine learning and LLM-based assistance to analyse vehicle faults and provide repair recommendations.',
+    tags: ['Flutter', 'Dart', 'FastAPI', 'Python', 'Firebase', 'Firestore', 'scikit-learn', 'OpenAI API', 'Speech-to-Text'],
+    repoUrl: 'https://github.com/Induranga2003/DNX',
     color: 'var(--primary)',
   },
   {
-    title: 'Online Food Ordering App',
-    category: 'Responsive UX build',
+    title: '3D Furniture Store',
+    subtitle: '3D Furniture Arrangement Designer Web Application',
     description:
-      'A responsive food ordering platform with menu browsing, cart handling, order tracking, and payment simulation designed around a clear user flow.',
-    highlight: 'Focused on smooth customer interaction from browsing to checkout.',
-    tags: ['React', 'Firebase', 'Tailwind CSS'],
-    liveUrl: null,
-    repoUrl: null,
-    availability: 'Project demo can be presented directly from the development build.',
+      'Built an interactive 3D furniture visualisation platform that allows designers to preview products within real customer environments. Implemented real-time 3D rendering, secure user authentication and full-stack features to support seamless product visualisation and workflow management.',
+    tags: ['React', 'Three.js', 'Vite', 'JavaScript', 'Tailwind CSS', 'Electron', 'Express.js', 'Node.js', 'MongoDB', 'GLTF Models', 'JWT', 'bcryptjs'],
+    repoUrl: 'https://github.com/Induranga2003/ND-Store-3D-Space-Designer-Web-Application',
     color: 'var(--accent)',
   },
   {
-    title: 'Library Management System',
-    category: 'Java desktop application',
+    title: 'AQI Monitor',
+    subtitle: 'Air Quality Monitoring & AQI Platform',
     description:
-      'Desktop application for inventory tracking, member registration, and borrowing workflows built with object-oriented design principles.',
-    highlight: 'Demonstrates structured logic, CRUD flows, and practical Java application design.',
-    tags: ['Java', 'MySQL', 'JavaFX'],
-    liveUrl: null,
-    repoUrl: null,
-    availability: 'Code and architecture notes are available on request.',
+      'Developed a web-based air quality monitoring system delivering real-time AQI updates, pollution forecasting, historical data analysis and personalised health insights. Built a responsive interface with dynamic data visualisations to improve user understanding of environmental conditions.',
+    tags: ['Laravel', 'PHP', 'Livewire', 'Blade', 'Vite', 'MySQL', 'Tailwind CSS'],
+    repoUrl: 'https://github.com/Induranga2003/air-quality-dashboard',
+    color: 'var(--success)',
+  },
+  {
+    title: 'LUNA Music',
+    subtitle: 'Music Sequencer Mobile Application',
+    description:
+      'Developed a Flutter music production application with an interactive step sequencer that allows users to create and edit beats, adjust tempo and select different instruments. Implemented a multi-screen user interface and integrated Firebase for backend services and data storage.',
+    tags: ['Flutter', 'Dart', 'Provider', 'audioplayers', 'just_audio', 'Firebase'],
+    repoUrl: 'https://github.com/Induranga2003/Luna-music-app',
     color: 'var(--warm)',
   },
   {
-    title: 'Weather Dashboard',
-    category: 'Personal API project',
+    title: 'Project Master',
+    subtitle: 'Project Management System',
     description:
-      'A personal project featuring real-time weather data, 5-day forecasts, and location-based search using the OpenWeatherMap API.',
-    highlight: 'Combines external API integration with a clean, responsive frontend experience.',
-    tags: ['JavaScript', 'REST API', 'HTML/CSS'],
-    liveUrl: null,
-    repoUrl: null,
-    availability: 'Ideal as a quick case study for API handling and interface structure.',
-    color: 'var(--success)',
+      'Developed a full-stack project management platform featuring task tracking, user authentication, real-time collaboration and RESTful API integration. Designed and implemented a scalable backend architecture with secure database operations to efficiently support and streamline team workflow management.',
+    tags: ['Docker', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'JWT', 'Nginx', 'Tailwind CSS'],
+    repoUrl: 'https://github.com/Induranga2003/Project-Master-Project-Management-System',
+    color: 'var(--info)',
   },
 ];
 
@@ -58,80 +55,44 @@ export default function Projects() {
     <section className="section" id="projects">
       <div className="container">
         <div className="section-header">
-          <span className="section-label">My Work</span>
-          <h2>Selected Case Studies</h2>
+          <span className="section-label">Projects</span>
+          <h2>Featured Software Projects</h2>
           <div className="divider" />
-          <p>Projects chosen to show how I approach product thinking, interface quality, and implementation.</p>
+          <p>Selected projects demonstrating full-stack development, AI/ML integration, mobile development, 3D interfaces, and REST API design.</p>
         </div>
 
         <div className="projects-grid">
-          {projects.map((project, i) => {
-            const hasLiveUrl = Boolean(project.liveUrl);
-            const hasRepoUrl = Boolean(project.repoUrl);
-
-            return (
-            <article className="project-card" key={project.title}>
-              <div className="project-image">
-                <div className="project-placeholder" style={{ '--project-color': project.color }}>
-                  <span className="project-number">0{i + 1}</span>
-                  <span className="project-category">{project.category}</span>
-                </div>
-
-                <div className="project-overlay">
-                  {hasLiveUrl || hasRepoUrl ? (
-                    <>
-                      {hasLiveUrl && (
-                        <a href={project.liveUrl} className="project-link" target="_blank" rel="noreferrer">
-                          <FiExternalLink /> Demo
-                        </a>
-                      )}
-                      {hasRepoUrl && (
-                        <a href={project.repoUrl} className="project-link project-link-outline" target="_blank" rel="noreferrer">
-                          <FiGithub /> Code
-                        </a>
-                      )}
-                    </>
-                  ) : (
-                    <p className="project-overlay-note">{project.availability}</p>
-                  )}
-                </div>
-              </div>
+          {projects.map((project, index) => (
+            <article className="project-card" key={project.title} style={{ '--project-color': project.color }}>
+              <div className="project-index">{String(index + 1).padStart(2, '0')}</div>
 
               <div className="project-info">
                 <div className="project-info-top">
                   <div>
-                    <span className="project-kicker">{project.category}</span>
+                    <span className="project-kicker">{project.subtitle}</span>
                     <h3>{project.title}</h3>
                   </div>
-
-                  {hasLiveUrl ? (
-                    <a href={project.liveUrl} className="project-arrow" target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}>
-                      <FiArrowUpRight />
-                    </a>
-                  ) : (
-                    <span className="project-arrow project-arrow-static">Case Study</span>
-                  )}
+                  <a href={project.repoUrl} className="project-arrow" target="_blank" rel="noreferrer" aria-label={`View ${project.title} code on GitHub`}>
+                    <FiArrowUpRight />
+                  </a>
                 </div>
 
                 <p>{project.description}</p>
 
-                <div className="project-highlight">
-                  <strong>Why it matters</strong>
-                  <p>{project.highlight}</p>
-                </div>
-
-                <div className="project-tags">
+                <div className="project-tags" aria-label={`${project.title} technologies`}>
                   {project.tags.map((tag) => (
                     <span key={tag} className="tag">{tag}</span>
                   ))}
                 </div>
 
-                {!hasLiveUrl && !hasRepoUrl && (
-                  <p className="project-note">{project.availability}</p>
-                )}
+                <div className="project-actions">
+                  <a href={project.repoUrl} className="project-link" target="_blank" rel="noreferrer">
+                    <FiGithub /> View Code
+                  </a>
+                </div>
               </div>
             </article>
-          );})}
+          ))}
         </div>
       </div>
     </section>
